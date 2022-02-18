@@ -20,13 +20,13 @@ The `docker-compose.yml` provides several services, grouped into different profi
 
 Launch all services using the profile `all`:
 
-```
+```sh
 docker compose --profile all up
 ```
 
 Containers can be started in detached mode by adding the `-d` flag:
 
-```
+```sh
 docker compose --profile all up -d
 ```
 
@@ -38,13 +38,13 @@ Once the containers have started, you can access the following URLs:
 
 All running containers can be stopped with `Ctrl-C`, or when detached:
 
-```
+```sh
 docker compose --profile all down
 ```
 
 This doesn't remove the data volumes (see below).
 
-_🎯 Tip: Use the same `--profile` flag when running down or you may get an error_
+_🎯 Tip: Use the same `--profile` flag when running `docker compose down` or you may get an error_
 
 
 ### Profiles
@@ -61,6 +61,14 @@ One scenario where this is useful is for local development on IEX itself:
 ```sh
 docker compose --profile infra up -d
 npm start
+```
+
+Configure the `.env.development.local` file to connect to the running services on `localhost`.
+
+Multiple profiles can be run by specifying `--profile` twice:
+
+```sh
+docker compose --profile infra --profile extras up
 ```
 
 In addition, there are single-service profiles: `es`, `db`, `minio`, `kibana`.
