@@ -4,15 +4,29 @@
 
 Running Insights Explorer with Docker allows you to easily spin up an instance without dealing with dependencies or building the project.  It isolates it to a container without exposing it to the rest of your system. 
 
-This is the recommended way to install and use Insights Explorer.  Official Docker images are automatically build and hosted on GitHub.
+This is the recommended way to install and use Insights Explorer.  Official Docker images are automatically build and [hosted on GitHub](https://github.com/orgs/ExpediaGroup/packages?repo_name=insights-explorer).
 
 Make sure you have Docker installed and set up on your machine before following these instructions. If you don't already have Docker installed, follow the official install instructions for Linux, macOS, or Windows here: https://docs.docker.com/install/#supported-platforms.
+
+## Images
+
+The following Docker images are available:
+
+| Image        | Purpose | 
+| ------------ | --------|
+| [**insights-explorer**](https://github.com/orgs/ExpediaGroup/packages/container/package/insights-explorer) | Main service; serves the frontend and GraphQL backend | 
+| [**insights-explorer-convertbot**](https://github.com/orgs/ExpediaGroup/packages/container/package/insights-explorer-convertbot) | Convertbot: provides file format conversions |
+| [**insights-explorer-slackbot**](https://github.com/orgs/ExpediaGroup/packages/container/package/insights-explorer-slackbot) | Slackbot: connects to Slack to provide unfurling |
 
 ## Docker Compose
 
 An example `docker-compose.yml` is included in the project root.  It includes Insights Explorer and all dependencies, and is pre-configured to be as easy to run as possible.
 
 _⚠️ The provided `docker-compose.yml` is intended for dev/test usage and is not recommended for production use as-is.  It doesn't provide data redundancy, doesn't use HTTPS, and has hard-coded credentials._
+
+### Configuration
+
+WIP
 
 ### Usage
 
