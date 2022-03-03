@@ -184,8 +184,6 @@ _Short description of variable_
 
 ---
 
-
-
 #### `OAUTH_GITHUB_ACCESS_TOKEN_URL`
 
 **Default Value**: `https://github.com/login/oauth/access_token`
@@ -195,8 +193,6 @@ _Short description of variable_
 _Short description of variable_
 
 ---
-
-
 
 #### `OAUTH_OKTA_BASE_URL`
 
@@ -218,7 +214,11 @@ _Short description of variable_
 
 ---
 
+### GitHub Settings
 
+_Settings for connecting to GitHub. By default, Insights Explorer uses [GitHub.com](https://github.com) when no values are configured._
+
+---
 
 #### `GITHUB_URL`
 
@@ -290,7 +290,11 @@ _Short description of variable_
 
 ---
 
+### Convertbot Settings
 
+_Settings for using Convertbot.  Note: Convertbot's own settings are not documented here._
+
+---
 
 #### `CONVERSION_SQS_URL`
 
@@ -302,13 +306,15 @@ _Short description of variable_
 
 ---
 
+### Elasticsearch Settings
 
+_Settings for connecting to [Elasticsearch](https://www.elastic.co/elasticsearch/)._
+
+---
 
 #### `ELASTICSEARCH_NODE`
 
 **Default Value**: ``
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -317,8 +323,6 @@ _Short description of variable_
 #### `ELASTICSEARCH_MAX_RETRIES`
 
 **Default Value**: `3`
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -327,8 +331,6 @@ _Short description of variable_
 #### `ELASTICSEARCH_REQUEST_TIMEOUT`
 
 **Default Value**: `60000`
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -338,31 +340,34 @@ _Short description of variable_
 
 **Default Value**: `true`
 <br/>
-**Possible Values**: 
+**Possible Values**: `true`/`false`
 
-_Short description of variable_
+When `true`, the backend service will attempt to create or update Elasticsearch indices whenever it starts.  This can be disabled between updates to improve startup speed.  However this is not recommended as the startup performance benefit is minimal.
 
 ---
-
-
  
 #### `ELASTICSEARCH_SEARCH_TYPE`
 
 **Default Value**: `query_then_fetch`
 <br/>
-**Possible Values**: 
+**Possible Values**: `query_then_fetch`/`dfs_query_then_fetch`
 
-_Short description of variable_
+In situations when few documents are distributed across many Elasticsearch shards, relevance scoring may be inaccurate.  This can be improved by using `dfs_query_then_fetch`, which uses a pre-query to calculate global frequencies.  This is not recommended for most situations.
+
+For more details please refer to https://www.elastic.co/blog/understanding-query-then-fetch-vs-dfs-query-then-fetch.
 
 ---
 
+### Database Settings
+
+_Settings for connecting to the database._
+
+---
 
 
 #### `DB_HOST`
 
 **Default Value**: ``
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -371,8 +376,6 @@ _Short description of variable_
 #### `DB_USERNAME`
 
 **Default Value**: ``
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -381,8 +384,6 @@ _Short description of variable_
 #### `DB_PASSWORD`
 
 **Default Value**: ``
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -391,8 +392,6 @@ _Short description of variable_
 #### `DB_DATABASE`
 
 **Default Value**: `iex`
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -402,9 +401,9 @@ _Short description of variable_
 
 **Default Value**: `true`
 <br/>
-**Possible Values**: 
+**Possible Values**: `true`/`false`
 
-_Short description of variable_
+When `true`, the backend service will attempt to apply the latest database migrations whenever it starts.  This can be disabled between upgrades to improve startup speed.  However this is not recommended as the startup performance benefit is minimal.
 
 ---
 
@@ -418,13 +417,15 @@ _Short description of variable_
 
 ---
 
+### S3 Settings
 
+_Settings for connecting to S3 or S3-compatible object storage._
+
+---
 
 #### `S3_BUCKET`
 
 **Default Value**: ``
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -433,8 +434,6 @@ _Short description of variable_
 #### `S3_REGION`
 
 **Default Value**: ``
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -443,8 +442,6 @@ _Short description of variable_
 #### `S3_ENDPOINT`
 
 **Default Value**: ``
-<br/>
-**Possible Values**: 
 
 _Short description of variable_
 
@@ -452,11 +449,14 @@ _Short description of variable_
 
 #### `S3_FORCE_PATH_STYLE`
 
-**Default Value**: ``
+**Default Value**: `false`
 <br/>
-**Possible Values**: 
+**Possible Values**: `false`/`true`
 
-_Short description of variable_
+[Path-style requests are deprecated in S3][path-style], but some S3-compatible APIs may require them (e.g. [MinIO][minio])
+
+[path-style]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#path-style-access
+[minio]: https://github.com/minio/minio
 
 ---
 
