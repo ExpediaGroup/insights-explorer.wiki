@@ -1,18 +1,38 @@
 # GitHub Setup
 
-# Creating an Organization in GitHub
+## GitHub Service Account
 
-Insights Explorer creates new Insights in a configured GitHub organization (`GITHUB_DEFAULT_ORG`).  This org must be configured prior to running Insights Explorer; there is no default value.
+Insights Explorer primarily interfaces with GitHub on behalf of the logged-in user, but there are some actions performed with a service account.  This service account must be configured prior to running Insights Explorer.
+
+The following tasks use the service account:
+- Syncing a repository to Insights Explorer
+- Automatically adding users to the default org
+- Querying information about users, repositories, collaborators
+
+With the exception of adding users to the default org, these tasks all deal with reading data.  Creating or editing Insights is always performed on behalf of a specific user.
+
+The service account must be configured in two environment variables: 
+- [`GITHUB_SERVICE_ACCOUNT`][github_service_account]: Provides the GitHub user name of the service account
+- [`GITHUB_ACCESS_TOKEN`][github_access_token]: Provides a GitHub Personal Access Token owned by the service account
+
+[github_service_account]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_service_account
+[github_access_token]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_access_token
+
+## Creating an Organization in GitHub
+
+Insights Explorer creates new Insights in a configured GitHub organization ([`GITHUB_DEFAULT_ORG`][github_default_org]).  This org must be configured prior to running Insights Explorer; there is no default value.
 
 If you already have a GitHub organization, you can connect Insights Explorer to it.  Otherwise, you will need to create a new organization.
 
 :dart: _Tip: If you want to try out Insights Explorer, creating a new test organization will make it easier to clean up afterwards instead of using an existing org._
 
-## Prerequisites
+[github_default_org]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_default_org
+
+### Prerequisites
 
 - A valid GitHub account
 
-## Steps
+### Steps
 
 The following process is written for GitHub.com, but is applicable for either GitHub.com or GitHub Enterprise Server, although the interface might look slightly different.
 
@@ -34,10 +54,11 @@ The following process is written for GitHub.com, but is applicable for either Gi
 GITHUB_DEFAULT_ORG=insights-explorer-rocks
 ```
 
-## Additional Information
+### Additional Information
 
 Two important points about permissions and your new Organization:
 
 1. In order to create a new Insight, a user must be a member of the org with permission to create new repositories.  Insights Explorer uses the Personal Access Token of the logged in user to create repositories, rather than a service account.
 
 2. In order to edit an existing Insight, a user must have write permission to the repository.  This permission can either be inherited from the org, or they can be added as an outside collaborator directly on a repository.
+
