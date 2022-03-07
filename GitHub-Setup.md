@@ -50,7 +50,7 @@ If you ever need to come back and update the token scopes, you can update withou
 
 ----
 
-## Creating an Organization in GitHub
+## GitHub Organization
 
 Insights Explorer creates new Insights in a configured GitHub organization ([`GITHUB_DEFAULT_ORG`][github_default_org]).  This org must be configured prior to running Insights Explorer; there is no default value.
 
@@ -60,7 +60,7 @@ If you already have a GitHub organization, you can connect Insights Explorer to 
 
 [github_default_org]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_default_org
 
-### Steps
+### Creating an Organization in GitHub
 
 The following process is written for GitHub.com, but is applicable for either GitHub.com or GitHub Enterprise Server, although the interface might look slightly different.
 
