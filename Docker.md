@@ -26,7 +26,15 @@ _⚠️ The provided `docker-compose.yml` is intended for dev/test usage and is 
 
 ### Configuration
 
-WIP
+While mostly pre-configured, there are a few environment variables that must be configured prior to running the `docker-compose.yml`.
+
+1. Provide a [GitHub Service Account][github_service_account]
+2. Provide a [GitHub Organization][github_organization]
+3. Provide an OAuth provider; [GitHub OAuth][github_oauth] is free and easy
+
+[github_service_account]: https://github.com/ExpediaGroup/insights-explorer/wiki/GitHub-Setup#github-service-account
+[github_organization]: https://github.com/ExpediaGroup/insights-explorer/wiki/GitHub-Setup#github-organization
+[github_oauth]: https://github.com/ExpediaGroup/insights-explorer/wiki/GitHub-Setup/_edit#creating-a-github-oauth-app
 
 ### Usage
 
