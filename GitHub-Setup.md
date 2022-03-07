@@ -90,3 +90,37 @@ Two important points about permissions and your new Organization:
 
 2. In order to edit an existing Insight, a user must have write permission to the repository.  This permission can either be inherited from the org, or they can be added as an outside collaborator directly on a repository.
 
+----
+
+## GitHub OAuth Application
+
+> OAuth2 is a protocol that lets external applications request authorization to private details in a user's GitHub account without accessing their password.
+
+GitHub can be used as an OAuth provider for Insights Explorer.  This means GitHub takes care of authenticating users, and securely passes that information back to Insights Explorer.  IEX does not use this OAuth app to perform actions on behalf of the user; it only uses it to identify the user.
+
+To configure this, a new GitHub OAuth app must be created.  This app can be owned by a user or an organization.  We recommend creating it on the [default org](#github-organization) used by Insights Explorer.
+
+### Creating a GitHub OAuth App
+
+1. Open the Organization settings and go to the _Settings / Developer settings / OAuth Apps_ page
+
+2. Click the `New OAuth App` button
+
+3. Fill out the App form with meaningful values for name, homepage, and description.
+
+4. Set the Authorization Callback URL to `auth/callback` on your Insights Explorer instance:
+
+    1. If you are planning run locally with Docker or Docker Compose, set it to http://localhost:3001/auth/callback
+    2. If you are planning run locally from source (e.g. `npm start`), set it to http://localhost:3000/auth/callback
+    3. If you have deployed Insights Explorer with a dedicated URL or IP address, set it accordingly with a path of `auth/callback`
+
+5. Create the App.
+
+6. Once created, you must generate a new client secret using the `Generate new client secret` button.
+
+7. Copy both the Client ID and Client Secret into your Insights Explorer configuration:
+
+```
+OAUTH_CLIENT_ID=***************
+OAUTH_CLIENT_SECRET=*******************
+```
