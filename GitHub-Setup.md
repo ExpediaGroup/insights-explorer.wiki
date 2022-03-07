@@ -2,7 +2,7 @@
 
 ## GitHub Service Account
 
-Insights Explorer primarily interfaces with GitHub on behalf of the logged-in user, but there are some actions performed with a service account.  This service account must be configured prior to running Insights Explorer.
+Insights Explorer primarily interfaces with GitHub on behalf of the logged-in user, but there are some actions performed with a service account.  The service account can be any user with admin permissions on the [default org](#creating-an-organization-in-github). This service account must be configured prior to running Insights Explorer.
 
 The following tasks use the service account:
 - Syncing a repository to Insights Explorer
@@ -36,10 +36,19 @@ The service account must be configured in two environment variables:
 
 7. Copy and paste the token into your Insights Explorer configuration.
 
-8. If you ever need to come back and update the token scopes, you can update without regenerating the token.  If you ever regenerate the token, you will need to update Insights Explorer and restart it.
+```
+GITHUB_SERVICE_ACCOUNT=username
+GITHUB_ACCESS_TOKEN=ghp_************************************
+```
+
+### Additional Information
+
+If you ever need to come back and update the token scopes, you can update without regenerating the token.  If you ever regenerate the token, you will need to update Insights Explorer and restart it.
 
 [github_service_account]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_service_account
 [github_access_token]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_access_token
+
+----
 
 ## Creating an Organization in GitHub
 
@@ -50,10 +59,6 @@ If you already have a GitHub organization, you can connect Insights Explorer to 
 :dart: _Tip: If you want to try out Insights Explorer, creating a new test organization will make it easier to clean up afterwards instead of using an existing org._
 
 [github_default_org]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_default_org
-
-### Prerequisites
-
-- A valid GitHub account
 
 ### Steps
 
