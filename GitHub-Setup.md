@@ -15,6 +15,29 @@ The service account must be configured in two environment variables:
 - [`GITHUB_SERVICE_ACCOUNT`][github_service_account]: Provides the GitHub user name of the service account
 - [`GITHUB_ACCESS_TOKEN`][github_access_token]: Provides a GitHub Personal Access Token owned by the service account
 
+### Creating the Service Account Access Token
+
+1. Login to GitHub as the user you want to act as the service account
+
+2. Go to the [_Settings / Developer settings / Personal access tokens_](https://github.com/settings/tokens) page
+
+3. Click the `Generate new token` button
+
+4. Provide a note & set the expiration.  If you select anything other than `No expiration` you will have to regenerate the token and update Insights Explorer when it expires.
+
+5. Select the following scopes:
+    - `repo`
+    - `admin:org`
+    - `read:user`
+    - `user:email`
+    - `admin:repo_hook`
+
+6. Click `Generate token` at the bottom of the page
+
+7. Copy and paste the token into your Insights Explorer configuration.
+
+8. If you ever need to come back and update the token scopes, you can update without regenerating the token.  If you ever regenerate the token, you will need to update Insights Explorer and restart it.
+
 [github_service_account]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_service_account
 [github_access_token]: https://github.com/ExpediaGroup/insights-explorer/wiki/Configuration#github_access_token
 
