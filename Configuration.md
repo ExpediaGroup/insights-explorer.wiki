@@ -118,6 +118,22 @@ Specifies the user-facing URL which should be used to access Insights Explorer. 
 
 ---
 
+### Admin Settings
+
+_Settings related to admin access._
+
+---
+
+#### `ADMIN_USERNAMES`
+
+**Default Value**: ``
+
+Allows one or more user names to be provided, separated by semicolons.  If a user's username matches one of the provided names, they will be logged in as an admin.
+
+Applies regardless of how [`OAUTH_PROVIDER`](#oauth_provider) is configured.
+
+---
+
 ### OAuth Settings
 
 _Configures the OAuth system to provide authorization_
@@ -207,10 +223,10 @@ _Short description of variable_
 #### `OAUTH_OKTA_ADMIN_GROUPS`
 
 **Default Value**: ``
-<br/>
-**Possible Values**: 
 
-_Short description of variable_
+Allows one or more Okta group names to be provided, separated by semicolons.  If Okta indicates a user is a member of one of the listed groups, that user will be logged in as an admin.
+
+Only applies when [`OAUTH_PROVIDER`](#oauth_provider) is set to `okta`.  Requires Okta to be configured to return a `groups` array.
 
 ---
 
