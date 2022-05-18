@@ -550,6 +550,36 @@ _Short description of variable_
 
 ---
 
+### Insight Settings
+
+_Settings related to Insights._
+
+---
+
+#### `INSIGHT_IGNORE_AUTHORS`
+
+**Default Value**: ``
+
+Allows one or more usernames or email addresses to be provided, separated by semicolons.  When syncing an Insight's authors, any authors that match username/email will be ignored.
+
+These authors are ignored globally, in addition to any Insight-specific list of authors to ignore.
+
+Note: changes to this value only take effect when syncing an Insight, so removing an author from an Insight requires a re-sync.
+
+---
+
+#### `EXAMPLES_INIT_ON_STARTUP`
+
+**Default Value**: `false`
+<br/>
+**Possible Values**: `true`/`false`
+
+When `true`, the backend service will sync Insights from the `packages/examples/insights` folder.  These example Insights are intended for demo or testing purposes.  The sync does not skip existing Insights, and slows down startup significantly, so it's recommended to disable after the initial startup.
+
+Not recommended for production use.
+
+---
+
 ### Activity Settings
 
 _Settings related to activities._
