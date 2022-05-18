@@ -46,19 +46,21 @@ If true, incoming web requests will be logged.
 
 **Default Value**: `info`
 <br/>
-**Possible Values**: `silly`/`debug`/`info`/`warn`/`error` 
+**Possible Values**: `trace`/`debug`/`info`/`warn`/`error` 
 
-Controls which log levels are output and which are ignored.  When running in development mode this defaults to `silly`.
+Controls which log levels are output and which are ignored.  When running in development mode this defaults to `trace`.
 
 ---
 
 #### `LOG_FORMAT`
 
-**Default Value**: `default`
+**Default Value**: `pretty`
 <br/>
-**Possible Values**: `default`/`json`
+**Possible Values**: `pretty`/`json`/`default` (deprecated)
 
-Controls how logs are formatted.  The `default` option is colorized and pretty-printed, whereas the `json` option is suitable for ingestion by log collectors.  When running in production mode this defaults to `json`.
+Controls how logs are formatted.  The `pretty` option is colorized and pretty-printed, whereas the `json` option is suitable for ingestion by log collectors.  When running in production mode this defaults to `json`.
+
+The `default` value is deprecated, and works the same as `pretty`.
 
 ---
 
